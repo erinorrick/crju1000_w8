@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juvenile Court Waiver Hearing — CRJU 1000</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1E3A5F;
+    --navy-dk: #162D4A;
+    --teal: #1D7A6E;
+    --teal-tint: #E2EFEC;
+    --amber: #B8860B;
+    --amber-tint: #F7EFDC;
+    --coral: #A8444B;
+    --coral-tint: #F6DEE1;
+    --cream: #F7F5F0;
+    --ink: #2B2A28;
+    --slate: #6E665D;
+    --white: #FFFFFF;
+    --border: #E2DDD3;
+
+    --prosecutor: #A8444B;
+    --prosecutor-tint: #F6DEE1;
+    --defense: #1D7A6E;
+    --defense-tint: #E2EFEC;
+    --judge: #B8860B;
+    --judge-tint: #F7EFDC;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--cream); color: var(--ink); font-family: 'DM Sans', Arial, sans-serif; line-height: 1.55; }
+  h1, h2, h3 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; margin: 0; }
+  .app { max-width: 860px; margin: 0 auto; padding: 0 16px 56px; }
+
+  /* Progress */
+  .progress-track { position: sticky; top: 0; z-index: 20; height: 6px; background: var(--border); }
+  .progress-fill { height: 100%; width: 20%; background: var(--navy); transition: width 0.35s ease; }
+  .progress-label { text-align: center; font-size: 0.78rem; color: var(--slate); letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 0 0; }
+
+  /* Header */
+  .app-header { text-align: center; padding: 18px 0 8px; }
+  .app-header .eyebrow { font-size: 0.78rem; font-weight: 700; color: var(--teal); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .app-header h1 { font-size: 1.9rem; color: var(--navy); }
+
+  /* Screens */
+  .screen { display: none; animation: fadeIn 0.4s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 2px 10px rgba(30,58,95,0.05); }
+
+  /* Buttons */
+  .btn { font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600; border: none; border-radius: 999px; padding: 12px 28px; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .btn-primary { background: var(--navy); color: var(--white); }
+  .btn-primary:hover:not(:disabled) { background: var(--navy-dk); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30,58,95,0.25); }
+  .btn-primary:disabled { background: #B9C2CD; cursor: not-allowed; }
+  .btn-secondary { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+  .btn-secondary:hover { background: var(--navy); color: var(--white); }
+  .btn-row { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 12px; flex-wrap: wrap; }
+  .btn-row.center { justify-content: center; }
+
+  /* Scenario box */
+  .scenario-box { background: var(--navy); color: var(--white); border-radius: 14px; padding: 22px 26px; margin: 16px 0; }
+  .scenario-box .label { font-size: 0.78rem; font-weight: 700; color: var(--amber); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .scenario-box h2 { color: var(--white); font-size: 1.2rem; margin-bottom: 10px; }
+  .scenario-box p { color: #DCE6F0; margin: 0 0 8px 0; font-size: 0.97rem; }
+  .scenario-box p:last-child { margin-bottom: 0; }
+  .fact-row { display: flex; gap: 8px; margin-bottom: 8px; font-size: 0.92rem; }
+  .fact-label { font-weight: 700; color: var(--amber); min-width: 110px; }
+  .fact-value { color: #DCE6F0; }
+
+  /* Role cards */
+  .role-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 18px 0; }
+  @media (max-width: 700px) { .role-grid { grid-template-columns: 1fr; } }
+  .role-card { border: 2px solid var(--border); border-radius: 14px; padding: 20px 16px; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s; background: var(--white); text-align: center; }
+  .role-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(30,58,95,0.12); }
+  .role-card.prosecutor { border-top: 6px solid var(--prosecutor); }
+  .role-card.defense { border-top: 6px solid var(--defense); }
+  .role-card.judge { border-top: 6px solid var(--judge); }
+  .role-card.selected.prosecutor { border-color: var(--prosecutor); background: var(--prosecutor-tint); box-shadow: 0 0 0 3px var(--prosecutor); }
+  .role-card.selected.defense { border-color: var(--defense); background: var(--defense-tint); box-shadow: 0 0 0 3px var(--defense); }
+  .role-card.selected.judge { border-color: var(--judge); background: var(--judge-tint); box-shadow: 0 0 0 3px var(--judge); }
+  .role-icon { font-size: 2rem; margin-bottom: 10px; }
+  .role-name { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--navy); margin-bottom: 6px; }
+  .role-brief { font-size: 0.85rem; color: var(--slate); line-height: 1.4; }
+
+  /* Role content */
+  .role-header { border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  .role-header.prosecutor { background: var(--prosecutor); }
+  .role-header.defense { background: var(--defense); }
+  .role-header.judge { background: var(--judge); }
+  .role-header .role-title { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--white); margin-bottom: 4px; }
+  .role-header .role-task { font-size: 0.9rem; color: rgba(255,255,255,0.85); }
+
+  .prompt-block { margin-bottom: 20px; }
+  .prompt-label { font-weight: 700; color: var(--navy); font-size: 0.95rem; margin-bottom: 6px; }
+  .prompt-sub { font-size: 0.85rem; color: var(--slate); margin-bottom: 8px; font-style: italic; }
+  textarea.response-input { width: 100%; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; min-height: 110px; resize: vertical; background: var(--white); }
+  .word-count { font-size: 0.82rem; color: var(--slate); margin-top: 5px; text-align: right; }
+  .word-count.ok { color: var(--teal); font-weight: 600; }
+
+  /* Research callout */
+  .research-box { background: var(--amber-tint); border-radius: 10px; padding: 14px 16px; margin: 14px 0; font-size: 0.88rem; color: var(--ink); line-height: 1.55; }
+  .research-box strong { color: var(--navy); }
+
+  /* Synthesis screen */
+  .synthesis-prompt { background: var(--navy); color: var(--white); border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; }
+  .synthesis-prompt .label { font-size: 0.78rem; font-weight: 700; color: var(--amber); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .synthesis-prompt p { color: #DCE6F0; margin: 0; font-size: 1rem; }
+
+  /* Review screen */
+  .summary-box { background: var(--navy-dk); color: #E8EEF4; border-radius: 10px; padding: 16px 18px; font-family: 'DM Sans', monospace; font-size: 0.84rem; white-space: pre-wrap; max-height: 420px; overflow-y: auto; line-height: 1.6; }
+  .copy-feedback { font-size: 0.85rem; color: var(--teal); font-weight: 600; margin-left: 10px; opacity: 0; transition: opacity 0.2s ease; }
+  .copy-feedback.show { opacity: 1; }
+  .note-box { background: var(--amber-tint); border-radius: 10px; padding: 14px 16px; font-size: 0.9rem; color: var(--ink); margin-top: 14px; }
+  .note-box strong { color: var(--navy); }
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="app">
+  <div class="app-header">
+    <div class="eyebrow">CRJU 1000 &nbsp;&middot;&nbsp; Week 8 Engagement Activity</div>
+    <h1>Juvenile Court Waiver Hearing</h1>
+  </div>
+  <div class="progress-label" id="progressLabel">Step 1 of 5 — The Case</div>
+
+  <!-- ══ SCREEN 1: SCENARIO ══ -->
+  <section class="screen active" id="screen1">
+    <div class="card">
+      <p>A waiver hearing is a critical decision point in the juvenile justice system: a judge must decide whether a young person's case will be handled in juvenile court — with its rehabilitation focus — or transferred to adult court, where the consequences are significantly more severe and the research shows worse outcomes. Today, you're in that courtroom.</p>
+    </div>
+
+    <div class="scenario-box">
+      <div class="label">The Case</div>
+      <h2>State v. Marcus T., Age 16</h2>
+      <div class="fact-row"><span class="fact-label">Charge:</span><span class="fact-value">Armed robbery — Marcus and two others confronted a 19-year-old outside a convenience store, demanded his phone and wallet, and one member of the group displayed a handgun. No one was physically injured.</span></div>
+      <div class="fact-row"><span class="fact-label">Prior record:</span><span class="fact-value">One prior adjudication at age 14 for theft (shoplifting, $240 in merchandise). Completed 6 months of community service and a diversion program with no further incidents for 18 months after.</span></div>
+      <div class="fact-row"><span class="fact-label">Background:</span><span class="fact-value">Marcus is a junior in high school with a 2.6 GPA. He lives with his mother and two younger siblings in a neighborhood with high poverty and gang activity. His school recently eliminated its after-school programs due to budget cuts. He has no diagnosed mental health conditions.</span></div>
+      <div class="fact-row"><span class="fact-label">Current status:</span><span class="fact-value">Marcus has been in juvenile detention for 23 days pending this hearing. His mother attends every court date.</span></div>
+      <div class="fact-row"><span class="fact-label">Prosecutor's motion:</span><span class="fact-value">Seeking a judicial waiver to adult court, citing the severity of the offense (firearm involved), the prior adjudication, and public safety concerns.</span></div>
+    </div>
+
+    <div class="card">
+      <p style="margin:0; font-size: 0.9rem; color: var(--slate);">Before proceeding, make sure you've completed the Part A lecture and the Chapter 13 reading — this activity draws directly on the SCOTUS cases, waiver types, and research findings covered there.</p>
+    </div>
+
+    <div class="btn-row center">
+      <button class="btn btn-primary" onclick="goToScreen(2)">Choose Your Role &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ══ SCREEN 2: ROLE SELECTION ══ -->
+  <section class="screen" id="screen2">
+    <div class="card">
+      <h3 style="font-size:1.1rem; color:var(--navy); margin-bottom:8px;">Choose Your Role</h3>
+      <p style="margin:0; color:var(--slate); font-size:0.92rem;">Your instructor may assign you a specific role — check the Canvas instructions. If you're free to choose, pick the one that challenges you most. Each role asks different questions and draws on different parts of this week's content.</p>
+    </div>
+
+    <div class="role-grid">
+      <div class="role-card prosecutor" id="card-prosecutor" onclick="selectRole('prosecutor')">
+        <div class="role-icon">⚖️</div>
+        <div class="role-name">Prosecutor</div>
+        <div class="role-brief">Argue that this case should be transferred to adult court. Public safety, accountability, and deterrence are your tools.</div>
+      </div>
+      <div class="role-card defense" id="card-defense" onclick="selectRole('defense')">
+        <div class="role-icon">🛡️</div>
+        <div class="role-name">Defense Attorney</div>
+        <div class="role-brief">Argue that Marcus should remain in juvenile court. The research on waivers and the philosophy of parens patriae are your tools.</div>
+      </div>
+      <div class="role-card judge" id="card-judge" onclick="selectRole('judge')">
+        <div class="role-icon">🔨</div>
+        <div class="role-name">Judge</div>
+        <div class="role-brief">Weigh both sides and write your ruling. You must state which theory of juvenile justice governs your decision and why.</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goToScreen(1)">&larr; Back</button>
+      <button class="btn btn-primary" id="toArgumentBtn" onclick="goToScreen(3)" disabled>Begin &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ══ SCREEN 3: ROLE ARGUMENT ══ -->
+  <section class="screen" id="screen3">
+    <div id="roleHeaderEl"></div>
+    <div id="rolePromptsEl"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goToScreen(2)">&larr; Back</button>
+      <button class="btn btn-primary" id="toSynthesisBtn" onclick="goToScreen(4)" disabled>Next: Synthesis Question &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ══ SCREEN 4: SYNTHESIS ══ -->
+  <section class="screen" id="screen4">
+    <div class="synthesis-prompt">
+      <div class="label">Final Question — All Roles</div>
+      <p>If you were designing the juvenile justice system from scratch, would you keep the option to waive juveniles to adult court? Explain your position using at least one piece of evidence from this week's readings or lecture — and acknowledge the strongest argument on the other side.</p>
+    </div>
+
+    <div class="card">
+      <div class="prompt-label">Your Response</div>
+      <div class="prompt-sub">Aim for at least 3 sentences. This question asks you to step outside your assigned role and give your own view.</div>
+      <textarea class="response-input" id="synthesisInput" placeholder="My position is..." oninput="updateSynthesisCount()"></textarea>
+      <div class="word-count" id="synthesisCount">0 words</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goToScreen(3)">&larr; Back</button>
+      <button class="btn btn-primary" id="toReviewBtn" onclick="goToScreen(5)" disabled>Review &amp; Submit &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ══ SCREEN 5: REVIEW & SUBMIT ══ -->
+  <section class="screen" id="screen5">
+    <div class="card">
+      <h3 style="font-size:1.1rem; color:var(--navy); margin-bottom:10px;">Your Submission Summary</h3>
+      <p style="margin-top:0; font-size:0.9rem; color:var(--slate);">Copy this and paste it into the Canvas text-entry box for this assignment.</p>
+      <div class="summary-box" id="summaryBox"></div>
+      <div class="btn-row" style="margin-top:14px;">
+        <button class="btn btn-primary" onclick="copySummary()">Copy Summary</button>
+        <span class="copy-feedback" id="copyFeedback">Copied!</span>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>Submission:</strong> Paste your summary into the Canvas text-entry box for the Juvenile Waiver Hearing assignment. This activity is graded on completion — your instructor is looking for genuine engagement with the scenario and the research, not a particular outcome.
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goToScreen(4)">&larr; Back</button>
+      <button class="btn btn-secondary" onclick="resetTool()">Start Over</button>
+    </div>
+  </section>
+</div>
+
+<script>
+// ── State ──
+var selectedRole = null;
+var roleResponses = {}; // keyed by prompt id
+var currentScreen = 1;
+
+// ── Role definitions ──
+var roles = {
+  prosecutor: {
+    label: 'Prosecutor',
+    color: 'prosecutor',
+    task: 'Your task: Argue that Marcus\'s case should be transferred to adult court.',
+    prompts: [
+      {
+        id: 'p1',
+        label: '1. Make the case for waiver.',
+        sub: 'Using the facts of this case, argue why adult prosecution is warranted. Address: the severity of the offense, the prior record, and public safety. Be specific — reference what a judicial waiver is and what standard the judge must apply.',
+        minWords: 40
+      },
+      {
+        id: 'p2',
+        label: '2. Address the defense\'s strongest argument.',
+        sub: 'The defense will argue that research shows juveniles tried as adults are MORE likely to recidivate. How do you respond to this without ignoring the data?',
+        minWords: 30
+      },
+      {
+        id: 'p3',
+        label: '3. What theory of justice governs your argument?',
+        sub: 'Is this a just deserts argument, a deterrence argument, an incapacitation argument, or something else? Name the theory and explain why it applies here.',
+        minWords: 25
+      }
+    ]
+  },
+  defense: {
+    label: 'Defense Attorney',
+    color: 'defense',
+    task: 'Your task: Argue that Marcus\'s case should remain in juvenile court.',
+    prompts: [
+      {
+        id: 'd1',
+        label: '1. Make the case against waiver.',
+        sub: 'Using the facts and background information, argue why juvenile court is the appropriate venue. Draw on parens patriae and what the research says about outcomes for juveniles tried as adults.',
+        minWords: 40
+      },
+      {
+        id: 'd2',
+        label: '2. What does Marcus need — and can the juvenile system provide it?',
+        sub: 'Identify at least two specific factors from Marcus\'s background that the juvenile system should address. Reference life course / developmental theory: how does early intervention affect long-term trajectory?',
+        minWords: 30
+      },
+      {
+        id: 'd3',
+        label: '3. Address the prosecution\'s strongest argument.',
+        sub: 'The prosecutor will argue that public safety requires adult consequences for a firearm offense. How do you respond without dismissing the seriousness of the charge?',
+        minWords: 25
+      }
+    ]
+  },
+  judge: {
+    label: 'Judge',
+    color: 'judge',
+    task: 'Your task: Weigh both arguments and write your ruling.',
+    prompts: [
+      {
+        id: 'j1',
+        label: '1. Summarize the competing arguments.',
+        sub: 'In 2–3 sentences each, state the strongest argument FOR waiver (prosecution) and the strongest argument AGAINST waiver (defense). Be fair to both sides.',
+        minWords: 50
+      },
+      {
+        id: 'j2',
+        label: '2. State your ruling and reasoning.',
+        sub: 'Do you grant or deny the waiver? Explain the factors that most influenced your decision. Reference Kent v. United States (1966) — what procedural requirements apply to this hearing?',
+        minWords: 40
+      },
+      {
+        id: 'j3',
+        label: '3. Identify the governing philosophy.',
+        sub: 'Which theory of juvenile justice governs your ruling — parens patriae (the state acts in the child\'s best interest, rehabilitation focus) or a just deserts / public safety model? Or some combination? Be explicit.',
+        minWords: 25
+      }
+    ]
+  }
+};
+
+// ── Navigation ──
+function goToScreen(n) {
+  for (var i = 1; i <= 5; i++) {
+    var el = document.getElementById('screen' + i);
+    if (el) el.classList.remove('active');
+  }
+  document.getElementById('screen' + n).classList.add('active');
+  currentScreen = n;
+  document.getElementById('progressFill').style.width = (n / 5 * 100) + '%';
+  var labels = {
+    1: 'Step 1 of 5 — The Case',
+    2: 'Step 2 of 5 — Choose Your Role',
+    3: 'Step 3 of 5 — Your Argument',
+    4: 'Step 4 of 5 — Synthesis Question',
+    5: 'Step 5 of 5 — Review & Submit'
+  };
+  document.getElementById('progressLabel').textContent = labels[n];
+  window.scrollTo(0, 0);
+  if (n === 3 && selectedRole) buildRoleScreen();
+  if (n === 5) renderSummary();
+}
+
+function selectRole(role) {
+  selectedRole = role;
+  ['prosecutor', 'defense', 'judge'].forEach(function(r) {
+    var el = document.getElementById('card-' + r);
+    el.classList.remove('selected');
+  });
+  document.getElementById('card-' + role).classList.add('selected');
+  document.getElementById('toArgumentBtn').disabled = false;
+}
+
+// ── Role screen builder ──
+function buildRoleScreen() {
+  var r = roles[selectedRole];
+  var headerEl = document.getElementById('roleHeaderEl');
+  headerEl.innerHTML = '<div class="role-header ' + r.color + '">' +
+    '<div class="role-title">' + r.label + '</div>' +
+    '<div class="role-task">' + r.task + '</div>' +
+    '</div>';
+
+  var promptsEl = document.getElementById('rolePromptsEl');
+  promptsEl.innerHTML = '';
+
+  // Research callout
+  var researchBox = document.createElement('div');
+  researchBox.className = 'research-box';
+  if (selectedRole === 'prosecutor') {
+    researchBox.innerHTML = '<strong>Research reminder:</strong> A judicial waiver requires the judge to find that the juvenile is not amenable to treatment in the juvenile system, or that the offense is too serious. The standard comes from <em>Kent v. United States</em> (1966). You do not need to ignore the research on recidivism — you need to explain why, in this specific case, other factors outweigh it.';
+  } else if (selectedRole === 'defense') {
+    researchBox.innerHTML = '<strong>Research reminder:</strong> Studies consistently find that juveniles tried as adults are <em>more</em> likely to reoffend than those who remain in juvenile court. Under <em>parens patriae</em>, the state\'s first obligation is the child\'s rehabilitation. Life course theory (Sampson & Laub) supports early intervention: the trajectory can be redirected.';
+  } else {
+    researchBox.innerHTML = '<strong>Research reminder:</strong> Under <em>Kent v. United States</em> (1966), a waiver hearing requires a hearing, counsel, access to the social record, and a written statement of reasons. The Supreme Court identified factors relevant to waiver including offense seriousness, prior record, and the likelihood of rehabilitation in the juvenile system. Both arguments before you carry real weight.';
+  }
+  promptsEl.appendChild(researchBox);
+
+  // Prompt cards
+  r.prompts.forEach(function(p) {
+    var card = document.createElement('div');
+    card.className = 'card prompt-block';
+    var saved = roleResponses[p.id] || '';
+    card.innerHTML = '<div class="prompt-label">' + p.label + '</div>' +
+      '<div class="prompt-sub">' + p.sub + '</div>' +
+      '<textarea class="response-input" id="input-' + p.id + '" placeholder="Your response..." oninput="updateRoleCount(\'' + p.id + '\', ' + p.minWords + ')">' + escapeHtml(saved) + '</textarea>' +
+      '<div class="word-count" id="count-' + p.id + '">0 words</div>';
+    promptsEl.appendChild(card);
+    // restore count display after render
+    setTimeout(function(pid, mw) { updateRoleCount(pid, mw); }.bind(null, p.id, p.minWords), 10);
+  });
+
+  updateRoleValidation();
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function updateRoleCount(promptId, minWords) {
+  var el = document.getElementById('input-' + promptId);
+  if (!el) return;
+  var val = el.value.trim();
+  roleResponses[promptId] = el.value;
+  var words = val.length === 0 ? 0 : val.split(/\s+/).length;
+  var countEl = document.getElementById('count-' + promptId);
+  if (countEl) {
+    countEl.textContent = words + ' word' + (words === 1 ? '' : 's');
+    if (words >= minWords) { countEl.classList.add('ok'); countEl.textContent += ' \u2713'; }
+    else { countEl.classList.remove('ok'); countEl.textContent += ' (aim for at least ' + minWords + ')'; }
+  }
+  updateRoleValidation();
+}
+
+function updateRoleValidation() {
+  if (!selectedRole) return;
+  var r = roles[selectedRole];
+  var allMet = r.prompts.every(function(p) {
+    var val = (roleResponses[p.id] || '').trim();
+    var words = val.length === 0 ? 0 : val.split(/\s+/).length;
+    return words >= p.minWords;
+  });
+  var btn = document.getElementById('toSynthesisBtn');
+  if (btn) btn.disabled = !allMet;
+}
+
+function updateSynthesisCount() {
+  var val = document.getElementById('synthesisInput').value.trim();
+  var words = val.length === 0 ? 0 : val.split(/\s+/).length;
+  var countEl = document.getElementById('synthesisCount');
+  var btn = document.getElementById('toReviewBtn');
+  countEl.textContent = words + ' word' + (words === 1 ? '' : 's');
+  if (words >= 30) {
+    countEl.classList.add('ok');
+    countEl.textContent += ' \u2713';
+    btn.disabled = false;
+  } else {
+    countEl.classList.remove('ok');
+    countEl.textContent += ' (aim for at least 3 sentences)';
+    btn.disabled = true;
+  }
+}
+
+function renderSummary() {
+  if (!selectedRole) return;
+  var r = roles[selectedRole];
+  var lines = [];
+  lines.push('JUVENILE COURT WAIVER HEARING — CRJU 1000 Week 8');
+  lines.push('Role: ' + r.label.toUpperCase());
+  lines.push('Case: State v. Marcus T., Age 16 (Armed Robbery)');
+  lines.push('');
+  r.prompts.forEach(function(p) {
+    lines.push(p.label.toUpperCase());
+    lines.push((roleResponses[p.id] || '').trim());
+    lines.push('');
+  });
+  lines.push('SYNTHESIS QUESTION');
+  lines.push('If you were designing the juvenile justice system from scratch, would you keep waivers to adult court?');
+  lines.push((document.getElementById('synthesisInput').value || '').trim());
+  document.getElementById('summaryBox').textContent = lines.join('\n');
+}
+
+function copySummary() {
+  var text = document.getElementById('summaryBox').textContent;
+  var feedback = document.getElementById('copyFeedback');
+  function showFeedback() { feedback.classList.add('show'); setTimeout(function(){ feedback.classList.remove('show'); }, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showFeedback).catch(function(){ fallbackCopy(text, showFeedback); });
+  } else { fallbackCopy(text, showFeedback); }
+}
+
+function fallbackCopy(text, cb) {
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta);
+  if (cb) cb();
+}
+
+// QA deep-link: #screen=N&role=prosecutor|defense|judge&demo=1
+(function() {
+  var hash = window.location.hash.replace('#','');
+  if (!hash) return;
+  var params = {};
+  hash.split('&').forEach(function(p){ var kv = p.split('='); if(kv[0]) params[kv[0]] = kv[1]; });
+  if (params.role) {
+    selectedRole = params.role;
+    var cardEl = document.getElementById('card-' + params.role);
+    if (cardEl) cardEl.classList.add('selected');
+    var argBtn = document.getElementById('toArgumentBtn');
+    if (argBtn) argBtn.disabled = false;
+  }
+  if (params.demo === '1' && selectedRole) {
+    var r = roles[selectedRole];
+    var demoMap = {
+      p1: 'The severity of this offense — an armed robbery with a firearm displayed — places it at the most serious end of the juvenile spectrum. Marcus has a prior adjudication and escalated to a violent offense. Under Kent v. United States, the judge must weigh amenability to treatment. The combination of offense severity and recidivism suggests the threshold for waiver has been met.',
+      p2: 'The defense will cite research showing juveniles tried as adults recidivate at higher rates. I acknowledge the research. However, it reflects aggregate trends; Marcus\'s specific circumstances must be weighed individually. The question is what this case requires under Kent, not what statistics suggest.',
+      p3: 'This is primarily a just deserts and incapacitation argument. A firearm displayed during a robbery requires proportional consequences that juvenile court\'s shorter dispositions cannot provide.',
+      d1: 'Under parens patriae, the state\'s first obligation is the best interest of the child. Marcus completed a prior diversion program successfully for 18 months. Research consistently shows juveniles tried as adults recidivate at higher rates — transferring Marcus would make the community less safe.',
+      d2: 'Marcus lives in a high-poverty neighborhood with eliminated after-school programs. Life course theory tells us early intervention can redirect trajectory. The juvenile system can provide tailored treatment and supervision that adult prison cannot.',
+      d3: 'No one was injured. The firearm was displayed, not fired. An adult sentence would expose Marcus to the precise influences the juvenile system exists to keep him away from.',
+      j1: 'For waiver: offense severity and prior record suggest this case exceeds the juvenile system\'s appropriate scope. Against waiver: Marcus completed prior programming, research shows worse adult outcomes, and parens patriae requires prioritizing rehabilitation for a 16-year-old with family support and school enrollment.',
+      j2: 'I deny the waiver. Under Kent v. United States (1966), I weigh offense seriousness, prior record, maturity, and rehabilitation likelihood. No physical harm occurred, Marcus has family support, is in school, and has demonstrated compliance. The juvenile system has not been exhausted.',
+      j3: 'Parens patriae governs. Research shows waiver does not improve public safety; the rehabilitation mandate is appropriate given Marcus\'s age and background.'
+    };
+    r.prompts.forEach(function(p) { roleResponses[p.id] = demoMap[p.id] || 'Sample response.'; });
+    var synthEl = document.getElementById('synthesisInput');
+    if (synthEl) synthEl.value = 'I would keep waivers but make them much harder to obtain. Research showing higher recidivism for juveniles tried as adults is compelling, but rare cases involving serious repeated violence may genuinely exceed the juvenile system\'s capacity. The strongest argument against keeping waivers is that prosecutorial discretion to seek them produces racial disparities — Black youth are waived at far higher rates than white youth for equivalent offenses.';
+  }
+  if (params.screen) {
+    setTimeout(function() { goToScreen(parseInt(params.screen, 10)); }, 50);
+  }
+})();
+
+function resetTool() {
+  if (!confirm('This will clear all your responses. Continue?')) return;
+  selectedRole = null; roleResponses = {};
+  document.getElementById('synthesisInput').value = '';
+  ['prosecutor','defense','judge'].forEach(function(r){ document.getElementById('card-'+r).classList.remove('selected'); });
+  document.getElementById('toArgumentBtn').disabled = true;
+  goToScreen(1);
+}
+</script>
+</body>
+</html>
